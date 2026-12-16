@@ -1140,31 +1140,62 @@ button {
   opacity: .85;
 }
 
-/* WHATSAPP FLOTANTE ORIGINAL: SE CONSERVA */
+/* WHATSAPP CIRCULAR 3D - CENTRO VERTICAL DERECHO */
 
 .whatsapp-float {
-  position: fixed;
-  z-index: 900;
-  right: 22px;
-  bottom: 22px;
+  position: fixed !important;
+  z-index: 9999 !important;
+
+  top: 50% !important;
+  right: 14px !important;
+  bottom: auto !important;
+  left: auto !important;
+
   width: 64px;
   height: 64px;
+
   display: grid;
   place-items: center;
+
+  box-sizing: border-box;
   border: 3px solid white;
   border-radius: 50%;
+
   color: white;
   background: var(--green);
-  box-shadow:
-    0 7px 25px rgba(0,0,0,.22),
-    0 0 0 0 rgba(37,211,102,.4);
   text-decoration: none;
-  animation: whatsapp-ring 3s infinite;
-  transition: transform .25s;
+
+  transform-style: preserve-3d;
+  transform-origin: center center;
+
+  box-shadow:
+    0 8px 22px rgba(0,0,0,.25),
+    0 0 18px rgba(37,211,102,.35);
+
+  animation: whatsappSpin3D 8s ease-in-out infinite;
+  will-change: transform;
+}
+
+@keyframes whatsappSpin3D {
+  0%, 100% {
+    transform: translateY(-50%) rotateY(-18deg) rotateX(5deg) rotateZ(-3deg);
+  }
+
+  25% {
+    transform: translateY(calc(-50% - 5px)) rotateY(0deg) rotateX(-4deg) rotateZ(0deg);
+  }
+
+  50% {
+    transform: translateY(-50%) rotateY(18deg) rotateX(5deg) rotateZ(3deg);
+  }
+
+  75% {
+    transform: translateY(calc(-50% + 5px)) rotateY(0deg) rotateX(-4deg) rotateZ(0deg);
+  }
 }
 
 .whatsapp-float:hover {
-  transform: scale(1.13) rotate(-8deg);
+  filter: brightness(1.12);
 }
 
 .whatsapp-float svg {
@@ -1172,29 +1203,17 @@ button {
   height: 37px;
 }
 
-@keyframes whatsapp-ring {
-  0%,100% {
-    box-shadow:
-      0 7px 25px rgba(0,0,0,.22),
-      0 0 0 0 rgba(37,211,102,.4);
-  }
-  50% {
-    box-shadow:
-      0 7px 25px rgba(0,0,0,.22),
-      0 0 0 12px rgba(37,211,102,0);
-  }
-}
-
-/* NUEVO BOTÓN RECTANGULAR: CLUB DE BENEFICIOS */
+/* BOTÓN RECTANGULAR DE BENEFICIOS - CENTRADO INFERIOR */
 
 .whatsapp-benefits {
-  position: fixed;
-  z-index: 899;
-  left: 50%;
-  bottom: 22px;
-  transform: translateX(-50%);
+  position: fixed !important;
+  z-index: 9998 !important;
 
-  width: min(520px, calc(100% - 180px));
+  left: 50% !important;
+  right: auto !important;
+  bottom: 20px !important;
+
+  width: min(520px, calc(100vw - 28px));
   min-height: 58px;
   padding: 12px 18px;
 
@@ -1203,6 +1222,7 @@ button {
   justify-content: center;
   gap: 10px;
 
+  box-sizing: border-box;
   border: 2px solid #fff;
   border-radius: 15px;
 
@@ -1219,14 +1239,23 @@ button {
   font-weight: 900;
   letter-spacing: .4px;
 
-  transition:
-    transform .25s ease,
-    box-shadow .25s ease,
-    background .25s ease;
+  transform: translateX(-50%);
+  animation: benefitsAppear 4s ease-in-out infinite;
+}
+
+@keyframes benefitsAppear {
+  0%, 100% {
+    opacity: .55;
+    transform: translateX(-50%) scale(.97);
+  }
+
+  50% {
+    opacity: 1;
+    transform: translateX(-50%) scale(1);
+  }
 }
 
 .whatsapp-benefits:hover {
-  transform: translateX(-50%) translateY(-4px);
   background: #1eae59;
   box-shadow: 0 12px 30px rgba(0,0,0,.3);
 }
@@ -1368,35 +1397,39 @@ button {
     padding: 65px 8px 12px;
   }
 
-  /* BOTÓN CIRCULAR ORIGINAL */
+  /* WHATSAPP CIRCULAR: SIEMPRE A MEDIA ALTURA */
 
   .whatsapp-float {
-    right: 14px;
-    bottom: 14px;
+    top: 50% !important;
+    right: 12px !important;
+    bottom: auto !important;
+    left: auto !important;
+
     width: 58px;
     height: 58px;
   }
 
-  /* BOTÓN RECTANGULAR NUEVO */
+  .whatsapp-float svg {
+    width: 34px;
+    height: 34px;
+  }
+
+  /* BENEFICIOS: CENTRADO EN LA PARTE INFERIOR */
 
   .whatsapp-benefits {
-    left: 12px;
-    bottom: 14px;
-    transform: none;
+    left: 50% !important;
+    right: auto !important;
+    bottom: 14px !important;
 
-    width: calc(100% - 86px);
+    width: calc(100vw - 28px);
     min-height: 54px;
     padding: 9px 10px;
 
-    border-radius: 13px;
     gap: 7px;
+    border-radius: 13px;
 
     font-size: 10px;
     letter-spacing: .1px;
-  }
-
-  .whatsapp-benefits:hover {
-    transform: translateY(-3px);
   }
 
   .whatsapp-benefits .benefits-icon {
@@ -1446,13 +1479,6 @@ button {
   .audio-button,
   .explore-button {
     width: min(280px,100%);
-  }
-
-  .whatsapp-benefits {
-    width: calc(100% - 82px);
-    min-height: 50px;
-    padding: 7px 8px;
-    font-size: 9px;
   }
 }
 
@@ -1529,5 +1555,13 @@ button {
   .reveal {
     opacity: 1;
     transform: none;
+  }
+
+  .whatsapp-float {
+    transform: translateY(-50%);
+  }
+
+  .whatsapp-benefits {
+    transform: translateX(-50%);
   }
 }
